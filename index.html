@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student e-Portfolio of Dhiren A/L Sivanesan — Bachelor of Software Engineering. Mobile programming labs and the CheapMeal project, inspired by SDG 2: Zero Hunger." />
+  <title>Dhiren A/L Sivanesan — e-Portfolio</title>
+  <style>
+    :root {
+      /* Theme inspired by SDG 2 (Zero Hunger) — fresh, agricultural greens */
+      --green-900: #0f3d22;
+      --green-700: #1b6b3a;
+      --green-600: #2e8b4f;
+      --green-500: #43a047;
+      --green-100: #e7f5ec;
+      --accent: #f4b400;     /* warm gold accent (harvest/grain) */
+      --ink: #14241a;
+      --muted: #5a6b60;
+      --bg: #f7faf8;
+      --card: #ffffff;
+      --border: #d9e6dd;
+      --shadow: 0 6px 24px rgba(15, 61, 34, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+
+    a { color: var(--green-700); }
+
+    img { max-width: 100%; }
+
+    .container {
+      width: min(1080px, 92%);
+      margin-inline: auto;
+    }
+
+    /* ---------- Sticky Navigation ---------- */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: saturate(180%) blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.75rem;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--green-900);
+      text-decoration: none;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand .dot {
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px var(--green-100);
+    }
+    .navlinks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      list-style: none;
+      margin: 0; padding: 0;
+    }
+    .navlinks a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: 999px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .navlinks a:hover,
+    .navlinks a:focus-visible {
+      background: var(--green-100);
+      color: var(--green-900);
+      outline: none;
+    }
+
+    /* ---------- Hero / Home ---------- */
+    .hero {
+      background:
+        radial-gradient(1200px 400px at 80% -10%, rgba(244,180,0,0.18), transparent 60%),
+        linear-gradient(160deg, var(--green-700), var(--green-900));
+      color: #fff;
+      padding: clamp(3rem, 8vw, 6rem) 0;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.1;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .hero .role {
+      font-size: 1.1rem;
+      color: #cdeed8;
+      font-weight: 600;
+      margin: 0 0 1.5rem;
+    }
+    .hero p.intro {
+      max-width: 60ch;
+      color: #eaf6ee;
+      font-size: 1.05rem;
+    }
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.75rem, 4vw, 3.5rem);
+      flex-wrap: wrap;
+    }
+    .hero-text { flex: 1 1 420px; min-width: 0; }
+    .avatar {
+      flex: 0 0 auto;
+      width: clamp(150px, 22vw, 230px);
+      height: clamp(150px, 22vw, 230px);
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 18%;
+      border: 5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.32);
+      background: #fff;
+    }
+    @media (max-width: 760px) {
+      .hero-inner { flex-direction: column; text-align: center; }
+      .avatar { order: -1; }
+      .hero p.intro { margin-inline: auto; }
+      .sdg-badge { text-align: left; }
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+    .meta-grid .item {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+    }
+    .meta-grid .label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b9e3c6;
+      margin-bottom: 0.15rem;
+    }
+    .meta-grid .value { font-weight: 700; }
+
+    .sdg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 1.75rem;
+      background: var(--accent);
+      color: #3a2c00;
+      font-weight: 800;
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+    .sdg-badge .num {
+      background: #3a2c00;
+      color: var(--accent);
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      display: grid; place-items: center;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- Sections ---------- */
+    section { padding: clamp(3rem, 6vw, 4.5rem) 0; scroll-margin-top: 80px; }
+    section:nth-of-type(even) { background: #fff; }
+
+    .section-head { margin-bottom: 2rem; }
+    .section-head .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--green-600);
+    }
+    .section-head h2 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      margin: 0.25rem 0 0.5rem;
+      letter-spacing: -0.02em;
+      color: var(--green-900);
+    }
+    .section-head p { color: var(--muted); max-width: 65ch; margin: 0; }
+
+    /* ---------- Cards ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px rgba(15, 61, 34, 0.16);
+    }
+    .card .card-body {
+      padding: 1.3rem 1.4rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      flex: 1 1 auto;        /* fill the card so buttons align across a row */
+    }
+    .card .tag {
+      align-self: flex-start;
+      background: var(--green-100);
+      color: var(--green-700);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+    }
+    .card h3 { margin: 0; font-size: 1.2rem; color: var(--green-900); }
+    .card .desc { color: var(--muted); margin: 0; font-size: 0.96rem; }
+    .card .reflection {
+      background: var(--green-100);
+      border-left: 4px solid var(--green-500);
+      border-radius: 0 10px 10px 0;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    .card .reflection strong { color: var(--green-700); }
+
+    /* Responsive 16:9 video wrapper */
+    .video {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #0c1f14;
+    }
+    .video iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Labelled screenshot inside a card */
+    .shot {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .shot .imgwrap {
+      background: linear-gradient(160deg, var(--green-100), #f0f5f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      height: 300px;          /* uniform height so every lab card lines up */
+    }
+    .shot .imgwrap img {
+      max-height: 100%;
+      max-width: 68%;
+      width: auto;
+      border-radius: 10px;
+      box-shadow: 0 10px 26px rgba(15, 61, 34, 0.22);
+    }
+    .shot figcaption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 0.55rem 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+    .shot figcaption strong { color: var(--green-700); }
+
+    .btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: auto;       /* push to bottom so buttons align across a row */
+      background: var(--green-700);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.6rem 1.05rem;
+      border-radius: 10px;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+    .btn:hover, .btn:focus-visible { background: var(--green-900); transform: translateY(-1px); outline: none; }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* ---------- Skills ---------- */
+    .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--green-900);
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(15,61,34,0.05);
+      font-size: 0.92rem;
+    }
+
+    /* ---------- Reflection prose ---------- */
+    .prose {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      max-width: 75ch;
+    }
+    .prose p { margin: 0 0 1rem; }
+    .prose p:last-child { margin-bottom: 0; }
+
+    /* ---------- Resources ---------- */
+    .res-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; max-width: 75ch; }
+    .res-list li {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      box-shadow: 0 2px 8px rgba(15,61,34,0.05);
+    }
+    .res-list li strong { color: var(--green-700); }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--green-900);
+      color: #d6ecdd;
+      text-align: center;
+      padding: 2.25rem 0;
+    }
+    footer .name { font-weight: 800; color: #fff; font-size: 1.05rem; }
+    footer .small { font-size: 0.88rem; color: #9fc7ad; margin-top: 0.35rem; }
+
+    /* Skip link for accessibility */
+    .skip {
+      position: absolute;
+      left: -999px;
+      background: var(--accent);
+      color: #3a2c00;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      z-index: 200;
+    }
+    .skip:focus { left: 1rem; top: 0.6rem; }
+
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#home">Skip to content</a>
+
+  <!-- ===== Sticky Navigation ===== -->
+  <nav class="topnav" aria-label="Primary">
+    <div class="container inner">
+      <a class="brand" href="#home"><span class="dot" aria-hidden="true"></span>Dhiren&nbsp;Sivanesan</a>
+      <ul class="navlinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#labs">Labs</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== Home / Hero ===== -->
+  <header class="hero" id="home">
+    <div class="container hero-inner">
+      <img class="avatar" src="images/profile.jpg" alt="Portrait photo of Dhiren A/L Sivanesan, a software engineering student." />
+      <div class="hero-text">
+      <h1>Dhiren A/L Sivanesan</h1>
+      <p class="role">Bachelor of Software Engineering · Mobile Programming e-Portfolio</p>
+      <p class="intro">
+        I'm a software engineering student with a strong interest in mobile app development and
+        building technology that makes everyday life more affordable. This e-Portfolio documents my
+        mobile programming labs and my capstone project, <strong>CheapMeal</strong> — an Android app
+        that helps people eat well on a budget. Every artefact here reflects both the technical
+        skills I've built and the real-world problem I care about solving.
+      </p>
+
+      <div class="meta-grid">
+        <div class="item"><span class="label">Matric No.</span><span class="value">A212605</span></div>
+        <div class="item"><span class="label">Programme</span><span class="value">B. Software Engineering</span></div>
+        <div class="item"><span class="label">Instructor</span><span class="value">Dr. Nazatul Aini binti Abd Majid</span></div>
+        <div class="item"><span class="label">Focus App</span><span class="value">CheapMeal</span></div>
+      </div>
+
+      <div class="sdg-badge">
+        <span class="num">2</span>
+        SDG 2 — Zero Hunger: affordable, nutritious meals should be within reach of every student and low-income family.
+      </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Labs ===== -->
+  <section id="labs" aria-labelledby="labs-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Coursework</span>
+        <h2 id="labs-title">Labs</h2>
+        <p>Five hands-on Android labs, each building a core competency in modern Kotlin &amp; Jetpack Compose development — from layout to local persistence.</p>
+      </div>
+
+      <div class="grid">
+
+        <!-- Lab 1 -->
+        <article class="card">
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/O1vb_v7DFfA"
+              title="Lab 1 — UI demonstration video"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <span class="tag">Lab 1 · UI</span>
+            <h3>Building the User Interface</h3>
+            <p class="desc">Constructing the first screens of an Android app using Jetpack Compose layouts, text, images, and theming.</p>
+            <figure class="shot">
+              <div class="imgwrap"><img src="images/lab1.png" alt="CheapMeal Lab 1 home screen: green Material theme with a search bar, food category icons, and a 'Near to you' list of budget meals." loading="lazy" /></div>
+              <figcaption><strong>Screenshot:</strong> Lab 1 home screen — green Compose UI with search bar, food categories, and nearby budget meal listings.</figcaption>
+            </figure>
+            <p class="reflection"><strong>Reflection:</strong> For my SDG 2 reference I reverse-engineered a popular food app and rebuilt its home screen from scratch using only Row, Column, Box, Image and Text. The tricky part was the nesting, because I kept reaching for fixed sizes before I understood that Modifiers and weights do the real positioning work. Re-skinning it with my own CheapMeal colours and icons instead of copying any original assets was the moment layout stopped being theory and the app started to feel like mine.</p>
+            <a class="btn" href="https://github.com/dhizznutzz/A212605_Dhiren_DrNazatul_Lab01.git" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </article>
+
+        <!-- Lab 2 -->
+        <article class="card">
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/0UXiXWDGvV4"
+              title="Lab 2 — Interaction demonstration video"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <span class="tag">Lab 2 · Interaction</span>
+            <h3>Handling User Interaction</h3>
+            <p class="desc">Wiring up buttons, text fields, and state so the UI responds to user input in real time.</p>
+            <figure class="shot">
+              <div class="imgwrap"><img src="images/lab2.png" alt="CheapMeal Lab 2 screen: an active 'Search stores and food' field and tappable heart favourite buttons on meal cards." loading="lazy" /></div>
+              <figcaption><strong>Screenshot:</strong> Lab 2 interaction — active search field and tappable favourite (♥) buttons on each meal card.</figcaption>
+            </figure>
+            <p class="reflection"><strong>Reflection:</strong> To practice state handling I wired a TextField and a Button into CheapMeal and made it respond live using <code>remember { mutableStateOf() }</code>. Watching the screen recompose the instant I typed, and showing my matric number in a dynamic greeting, was the moment state finally clicked for me. I also fell into the classic trap of keeping state too low in the tree, and learning to hoist it up taught me to write composables that are stateless and reusable.</p>
+            <a class="btn" href="https://github.com/dhizznutzz/A212605_Dhiren_DrNazatul_Lab02.git" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </article>
+
+        <!-- Lab 3 -->
+        <article class="card">
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/3l3KHnr9fpg"
+              title="Lab 3 — Material Design demonstration video"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <span class="tag">Lab 3 · Material Design</span>
+            <h3>Applying Material Design 3</h3>
+            <p class="desc">Using Material 3 components, colour schemes, and typography to make the app look polished and consistent.</p>
+            <figure class="shot">
+              <div class="imgwrap"><img src="images/lab3.png" alt="CheapMeal Lab 3 screen: warm Material Design 3 theme with a monthly savings card showing RM 47.30 saved, Flash Deals, and Budget Picks." loading="lazy" /></div>
+              <figcaption><strong>Screenshot:</strong> Lab 3 Material Design 3 redesign — warm theme with a savings card (RM 47.30 saved), Flash Deals, and Budget Picks.</figcaption>
+            </figure>
+            <p class="reflection"><strong>Reflection:</strong> This lab pushed me into Material 3 properly. Instead of guessing hex values I picked a primary colour, ran it through the Material Theme Builder, and dropped the generated Color.kt and Theme.kt files straight in so every screen inherited the same design tokens. Wrapping the meal data in Card composables and adding an expandable card with <code>animateContentSize()</code> gave the app a polished, professional feel. This is the look I committed to, and honestly the visuals haven't changed dramatically since then, because from here on I chose to make the app work better rather than just look different.</p>
+            <a class="btn" href="https://github.com/dhizznutzz/A212605_Dhiren_DrNazatul_Lab03.git" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </article>
+
+        <!-- Lab 4 -->
+        <article class="card">
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/KpBPciQ1fGA"
+              title="Lab 4 — Navigation demonstration video"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <span class="tag">Lab 4 · Navigation</span>
+            <h3>Multi-Screen Navigation</h3>
+            <p class="desc">Implementing the Navigation Component to move between screens and pass data with a clean back-stack.</p>
+            <figure class="shot">
+              <div class="imgwrap"><img src="images/lab4.png" alt="CheapMeal Lab 4 screen: expandable Budget Picks (Weekdays Set Lunch RM8.90, Healthy Box RM7.50) with a Home/Deals/Account bottom navigation bar." loading="lazy" /></div>
+              <figcaption><strong>Screenshot:</strong> Lab 4 navigation — expandable Budget Picks with a multi-tab bottom navigation bar (Home, Deals, Account).</figcaption>
+            </figure>
+            <p class="reflection"><strong>Reflection:</strong> I grew CheapMeal into a multi-screen app (input form, preview, and details) connected through NavController routes. Modelling the data as a proper data class and routing it through a single ViewModel meant the information survived navigation and even screen rotation instead of vanishing. The screens kept the Lab 3 styling, but the real upgrade here was usability: a clean back-stack and predictable navigation that make the app genuinely easy to move around in.</p>
+            <a class="btn" href="https://github.com/A212605MobileProgramming/A212605_Dhiren_DrNazatul_Lab04.git" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </article>
+
+        <!-- Lab 5 -->
+        <article class="card">
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/qzCfx--eiFo"
+              title="Lab 5 — Room database demonstration video"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <span class="tag">Lab 5 · Room</span>
+            <h3>Local Persistence with Room</h3>
+            <p class="desc">Storing and querying structured data offline using the Room persistence library with DAOs and entities.</p>
+            <figure class="shot">
+              <div class="imgwrap"><img src="images/lab5.png" alt="CheapMeal Lab 5 screen: persisted savings and budget data with an extended bottom navigation bar (Home, Deals, Account, Donate)." loading="lazy" /></div>
+              <figcaption><strong>Screenshot:</strong> Lab 5 Room persistence — saved savings/budget data and an extended bottom navigation (Home, Deals, Account, Donate).</figcaption>
+            </figure>
+            <p class="reflection"><strong>Reflection:</strong> Lab 5 was where the architecture finally came together. I built the full Room stack: an Entity, a DAO returning <code>Flow&lt;List&lt;&gt;&gt;</code>, a singleton Database, a Repository boundary, and a ViewModel exposing the flows, then verified inserts and reads in the Database Inspector. Adopting MVVM made me realise just how fragile in-memory state is, and how reactive flows keep the UI in sync on their own. The interface looked much the same as before, but underneath it became far more responsive and reliable, which matters more to a real user than another redesign.</p>
+            <a class="btn" href="https://github.com/A212605MobileProgramming/A212605_Dhiren_DrNazatul_Lab05.git" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Projects ===== -->
+  <section id="projects" aria-labelledby="projects-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Capstone</span>
+        <h2 id="projects-title">Projects</h2>
+        <p>Two iterations of <strong>CheapMeal</strong>, my SDG 2 app — first establishing the core experience, then extending it with APIs, sensors, and the cloud.</p>
+      </div>
+
+      <div class="grid">
+
+        <!-- Project 1 -->
+        <article class="card">
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/14ErmK2XILU"
+              title="Project 1 — CheapMeal Video Submission Report"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <span class="tag">Project 1 · Navigation + Core Features</span>
+            <h3>CheapMeal</h3>
+            <p class="desc"><strong>Problem Statement:</strong> Rising food prices in Malaysia hit students and low-income (B40) families the hardest, and many respond by skipping meals or settling for cheap but unhealthy options, which is a direct barrier to <strong>SDG 2: Zero Hunger</strong>. The real difficulty is that people rarely know where to find affordable, balanced meals near them or how to stretch a small daily food budget. CheapMeal tackles this head-on by surfacing low-cost meal options, tracking how much the user saves over time, and letting them build a personal checklist of budget-friendly picks, all inside one simple, fully offline app.</p>
+            <p class="reflection"><strong>Lessons learned:</strong> Project 1 forced me to turn the SDG 2 problem into a real, five-screen product (home, form, processing, details, and a summary list) all driven by Compose Navigation. Holding everything in a single ViewModel with <code>mutableStateOf</code>, and proving that an item added on one screen instantly appears in the checklist, taught me what "single source of truth" actually means in practice. The ban on Room and Firebase was frustrating at first, but it pushed me to genuinely master clean in-memory state sharing before adding any heavier machinery.</p>
+            <a class="btn" href="https://github.com/A212605MobileProgramming/A212605_Dhiren_DrNazatul_Project1.git" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card">
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/jGDGfOIro-0"
+              title="Project 2 — CheapMeal Video Submission Report"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <span class="tag">Project 2 · Room + API + Sensors + Cloud</span>
+            <h3>CheapMeal</h3>
+            <p class="desc"><strong>Problem Statement:</strong> The first version proved the idea but lived entirely in memory, so it couldn't pull live deals, remember data between sessions, or respond to the user's surroundings. Yet affordability is both time- and location-sensitive: prices change, nearby outlets matter, and saved data needs to persist. This version closes that gap by combining a live recipe/deals API, a local Room database for offline access, Firebase Firestore for cloud backup, and on-device sensors such as location and camera, so CheapMeal can deliver timely, nearby, and reliable budget-meal suggestions that genuinely advance <strong>SDG 2: Zero Hunger</strong>.</p>
+            <p class="reflection"><strong>Lessons learned:</strong> Project 2 scaled the same CheapMeal concept into a full-stack app of seven-plus screens, coordinating Room for offline caching, Firebase Firestore for cloud backup, Retrofit for live data from a public REST API, and a hardware sensor for capture/location. The hardest lesson was orchestrating those layers so local and cloud data stay consistent and the app still works fully offline. Notably, the UI hasn't changed dramatically since Lab 3, but I deliberately invested in usability and responsiveness instead, because a fast, reliable, user-friendly experience matters far more to the people CheapMeal is built for than constant visual restyling.</p>
+            <a class="btn" href="https://github.com/A212605MobileProgramming/A212605_Dhiren_DrNazatul_Project2.git" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Reflection ===== -->
+  <section id="reflection" aria-labelledby="reflection-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Looking back</span>
+        <h2 id="reflection-title">Reflection &amp; Learning Journey</h2>
+      </div>
+      <div class="prose">
+        <p>
+          When I started this course I could write Kotlin, but I didn't truly understand how the pieces
+          of an Android app fit together. Working through the labs in order , UI, interaction, Material
+          Design, navigation, and Room gave me a mental model of an app as layered, testable components
+          rather than one big file.
+        </p>
+        <p>
+          Building CheapMeal across two projects was where that knowledge became real. Project 1 forced me
+          to turn a vague idea into a focused, navigable app, and Project 2 pushed me to integrate APIs,
+          sensors, and the cloud and to handle the messy reality of network errors and data syncing.
+        </p>
+        <p>
+          The biggest lesson was that good software starts with a clear problem worth solving. Anchoring my
+          work to SDG 2 (Zero Hunger) kept me motivated and helped me prioritise features that genuinely help
+          people eat affordably. I'm leaving this course more confident, more curious, and ready to keep
+          building things that matter.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Skills ===== -->
+  <section id="skills" aria-labelledby="skills-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Toolbox</span>
+        <h2 id="skills-title">Skills &amp; Tech Stack</h2>
+        <p>Technologies I used and strengthened throughout the labs and the CheapMeal project.</p>
+      </div>
+      <div class="chips">
+        <span class="chip">Kotlin</span>
+        <span class="chip">Jetpack Compose</span>
+        <span class="chip">Material Design 3</span>
+        <span class="chip">Navigation Component</span>
+        <span class="chip">Room</span>
+        <span class="chip">Retrofit</span>
+        <span class="chip">REST APIs</span>
+        <span class="chip">Firebase Firestore</span>
+        <span class="chip">Cloud Storage</span>
+        <span class="chip">Android Sensors</span>
+        <span class="chip">Coroutines &amp; Flow</span>
+        <span class="chip">Git &amp; GitHub</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Resources ===== -->
+  <section id="resources" aria-labelledby="resources-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Credits</span>
+        <h2 id="resources-title">Resources</h2>
+        <p>APIs, libraries, and references that made this work possible.</p>
+      </div>
+      <ul class="res-list">
+        <li><strong>Jetpack Compose &amp; Material 3</strong> — official Android UI toolkit used across all labs and projects.</li>
+        <li><strong>Room Persistence Library</strong> — local, offline-first data storage for saved meals and budgets.</li>
+        <li><strong>Retrofit + OkHttp</strong> — networking layer for consuming the recipe REST API in Project 2.</li>
+        <li><strong>Firebase Firestore</strong> — cloud database used for syncing CheapMeal data across devices.</li>
+        <li><strong>Recipe / Food API</strong> — external API supplying live meal and ingredient data (e.g., Spoonacular / TheMealDB).</li>
+        <li><strong>Android Sensors API</strong> — device sensors integrated in Project 2.</li>
+        <li><strong>UN Sustainable Development Goals</strong> — SDG 2: Zero Hunger, the guiding theme of CheapMeal.</li>
+        <li><strong>AI assistance acknowledgement</strong> — AI tools (Claude / ChatGPT) were used to help draft, structure, and debug parts of this e-Portfolio and to review code. All final work, decisions, and project implementation are my own.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="container">
+      <p class="name">Dhiren A/L Sivanesan</p>
+      <p class="small">Matric No. A212605 · Bachelor of Software Engineering · &copy; 2026</p>
+    </div>
+  </footer>
+</body>
+</html>
