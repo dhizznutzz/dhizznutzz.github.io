@@ -7,19 +7,19 @@
   <title>Dhiren A/L Sivanesan — e-Portfolio</title>
   <style>
     :root {
-      /* Theme inspired by SDG 2 (Zero Hunger) — fresh, agricultural greens */
-      --green-900: #0f3d22;
-      --green-700: #1b6b3a;
-      --green-600: #2e8b4f;
-      --green-500: #43a047;
-      --green-100: #e7f5ec;
-      --accent: #f4b400;     /* warm gold accent (harvest/grain) */
-      --ink: #14241a;
-      --muted: #5a6b60;
-      --bg: #f7faf8;
+      /* Theme matched to SDG 2 (Zero Hunger) — official golden yellow #DDA63A */
+      --gold-900: #5e4209;   /* deep amber-brown — headings, footer, hero end */
+      --gold-700: #8a5e0a;   /* dark goldenrod — links, buttons */
+      --gold-600: #b07d12;   /* eyebrow / accents */
+      --gold-500: #dda63a;   /* official SDG 2 yellow */
+      --gold-100: #fdf3df;   /* pale cream-yellow — soft backgrounds */
+      --accent: #f4b400;     /* bright harvest gold accent */
+      --ink: #2a2110;
+      --muted: #6e6450;
+      --bg: #fdfaf2;
       --card: #ffffff;
-      --border: #d9e6dd;
-      --shadow: 0 6px 24px rgba(15, 61, 34, 0.08);
+      --border: #ece0c5;
+      --shadow: 0 6px 24px rgba(94, 66, 9, 0.10);
       --radius: 16px;
     }
 
@@ -35,7 +35,7 @@
       line-height: 1.65;
     }
 
-    a { color: var(--green-700); }
+    a { color: var(--gold-700); }
 
     img { max-width: 100%; }
 
@@ -63,7 +63,7 @@
     .brand {
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: var(--green-900);
+      color: var(--gold-900);
       text-decoration: none;
       font-size: 1.05rem;
       display: inline-flex;
@@ -74,7 +74,7 @@
       width: 12px; height: 12px;
       background: var(--accent);
       border-radius: 50%;
-      box-shadow: 0 0 0 4px var(--green-100);
+      box-shadow: 0 0 0 4px var(--gold-100);
     }
     .navlinks {
       display: flex;
@@ -94,8 +94,8 @@
     }
     .navlinks a:hover,
     .navlinks a:focus-visible {
-      background: var(--green-100);
-      color: var(--green-900);
+      background: var(--gold-100);
+      color: var(--gold-900);
       outline: none;
     }
 
@@ -103,7 +103,7 @@
     .hero {
       background:
         radial-gradient(1200px 400px at 80% -10%, rgba(244,180,0,0.18), transparent 60%),
-        linear-gradient(160deg, var(--green-700), var(--green-900));
+        linear-gradient(160deg, var(--gold-700), var(--gold-900));
       color: #fff;
       padding: clamp(3rem, 8vw, 6rem) 0;
     }
@@ -115,13 +115,13 @@
     }
     .hero .role {
       font-size: 1.1rem;
-      color: #cdeed8;
+      color: #f5e2af;
       font-weight: 600;
       margin: 0 0 1.5rem;
     }
     .hero p.intro {
       max-width: 60ch;
-      color: #eaf6ee;
+      color: #fbf3e0;
       font-size: 1.05rem;
     }
     .hero-inner {
@@ -165,7 +165,7 @@
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #b9e3c6;
+      color: #ecd6a0;
       margin-bottom: 0.15rem;
     }
     .meta-grid .value { font-weight: 700; }
@@ -201,13 +201,13 @@
       letter-spacing: 0.12em;
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--green-600);
+      color: var(--gold-600);
     }
     .section-head h2 {
       font-size: clamp(1.6rem, 4vw, 2.2rem);
       margin: 0.25rem 0 0.5rem;
       letter-spacing: -0.02em;
-      color: var(--green-900);
+      color: var(--gold-900);
     }
     .section-head p { color: var(--muted); max-width: 65ch; margin: 0; }
 
@@ -229,7 +229,7 @@
     }
     .card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 18px 40px rgba(15, 61, 34, 0.16);
+      box-shadow: 0 18px 40px rgba(94, 66, 9, 0.18);
     }
     .card .card-body {
       padding: 1.3rem 1.4rem 1.45rem;
@@ -240,8 +240,8 @@
     }
     .card .tag {
       align-self: flex-start;
-      background: var(--green-100);
-      color: var(--green-700);
+      background: var(--gold-100);
+      color: var(--gold-700);
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -249,24 +249,24 @@
       padding: 0.25rem 0.6rem;
       border-radius: 999px;
     }
-    .card h3 { margin: 0; font-size: 1.2rem; color: var(--green-900); }
+    .card h3 { margin: 0; font-size: 1.2rem; color: var(--gold-900); }
     .card .desc { color: var(--muted); margin: 0; font-size: 0.96rem; }
     .card .reflection {
-      background: var(--green-100);
-      border-left: 4px solid var(--green-500);
+      background: var(--gold-100);
+      border-left: 4px solid var(--gold-500);
       border-radius: 0 10px 10px 0;
       padding: 0.7rem 0.9rem;
       font-size: 0.92rem;
       color: var(--ink);
     }
-    .card .reflection strong { color: var(--green-700); }
+    .card .reflection strong { color: var(--gold-700); }
 
     /* Responsive 16:9 video wrapper */
     .video {
       position: relative;
       width: 100%;
       padding-top: 56.25%;
-      background: #0c1f14;
+      background: #1f1605;
     }
     .video iframe {
       position: absolute;
@@ -285,7 +285,7 @@
       background: #fff;
     }
     .shot .imgwrap {
-      background: linear-gradient(160deg, var(--green-100), #f0f5f1);
+      background: linear-gradient(160deg, var(--gold-100), #f6efdc);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -297,7 +297,7 @@
       max-width: 68%;
       width: auto;
       border-radius: 10px;
-      box-shadow: 0 10px 26px rgba(15, 61, 34, 0.22);
+      box-shadow: 0 10px 26px rgba(94, 66, 9, 0.22);
     }
     .shot figcaption {
       font-size: 0.82rem;
@@ -305,7 +305,7 @@
       padding: 0.55rem 0.8rem;
       border-top: 1px solid var(--border);
     }
-    .shot figcaption strong { color: var(--green-700); }
+    .shot figcaption strong { color: var(--gold-700); }
 
     .btn {
       align-self: flex-start;
@@ -313,7 +313,7 @@
       align-items: center;
       gap: 0.5rem;
       margin-top: auto;       /* push to bottom so buttons align across a row */
-      background: var(--green-700);
+      background: var(--gold-700);
       color: #fff;
       text-decoration: none;
       font-weight: 700;
@@ -322,7 +322,7 @@
       border-radius: 10px;
       transition: background 0.18s ease, transform 0.12s ease;
     }
-    .btn:hover, .btn:focus-visible { background: var(--green-900); transform: translateY(-1px); outline: none; }
+    .btn:hover, .btn:focus-visible { background: var(--gold-900); transform: translateY(-1px); outline: none; }
     .btn svg { width: 18px; height: 18px; fill: currentColor; }
 
     /* ---------- Skills ---------- */
@@ -330,11 +330,11 @@
     .chip {
       background: #fff;
       border: 1px solid var(--border);
-      color: var(--green-900);
+      color: var(--gold-900);
       font-weight: 600;
       padding: 0.5rem 0.95rem;
       border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(15,61,34,0.05);
+      box-shadow: 0 2px 8px rgba(94,66,9,0.06);
       font-size: 0.92rem;
     }
 
@@ -357,19 +357,19 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 0.85rem 1.1rem;
-      box-shadow: 0 2px 8px rgba(15,61,34,0.05);
+      box-shadow: 0 2px 8px rgba(94,66,9,0.06);
     }
-    .res-list li strong { color: var(--green-700); }
+    .res-list li strong { color: var(--gold-700); }
 
     /* ---------- Footer ---------- */
     footer {
-      background: var(--green-900);
-      color: #d6ecdd;
+      background: var(--gold-900);
+      color: #f0e2bf;
       text-align: center;
       padding: 2.25rem 0;
     }
     footer .name { font-weight: 800; color: #fff; font-size: 1.05rem; }
-    footer .small { font-size: 0.88rem; color: #9fc7ad; margin-top: 0.35rem; }
+    footer .small { font-size: 0.88rem; color: #c9b483; margin-top: 0.35rem; }
 
     /* Skip link for accessibility */
     .skip {
